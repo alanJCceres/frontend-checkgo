@@ -50,10 +50,8 @@ import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.rememberCameraPositionState
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
-import java.util.Locale
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
-import com.example.checkgo.core.ui.components.Step1LocationContentBottom
 import com.google.maps.android.compose.ComposeMapColorScheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest

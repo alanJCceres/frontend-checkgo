@@ -21,7 +21,7 @@ import com.example.checkgo.core.ui.components.CustomButton
 import com.example.checkgo.feature_user.presentation.viewmodel.HomeUserViewModel
 import androidx.compose.runtime.*
 import com.example.checkgo.core.ui.components.CustomTopToast
-import com.example.checkgo.core.ui.components.SecurityBottomSheet
+import com.example.checkgo.feature_user.presentation.components.SecurityBottomSheet
 import com.example.checkgo.feature_user.presentation.viewmodel.HomeUiEvent
 import kotlinx.coroutines.delay
 

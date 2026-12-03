@@ -1,4 +1,4 @@
-package com.example.checkgo.core.ui.components
+package com.example.checkgo.feature_admin.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -33,6 +33,9 @@ import com.example.checkgo.core.ui.theme.DarkTextColorSecundario
 import com.example.checkgo.core.ui.theme.LightTextColorSecundario
 import com.example.checkgo.core.ui.theme.StyleTextTituloBody
 import androidx.compose.runtime.rememberCoroutineScope
+import com.example.checkgo.core.ui.components.BadgeDefaults
+import com.example.checkgo.core.ui.components.CustomBadge
+import com.example.checkgo.core.ui.components.CustomButton
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -162,7 +165,7 @@ fun InfoUserBottomSheet(
 
             //BOTON PARA EDITAR
             CustomButton(
-                text="Editar información",
+                text = "Editar información",
                 onClick = {
                     scope.launch { sheetState.hide() }
                         .invokeOnCompletion {

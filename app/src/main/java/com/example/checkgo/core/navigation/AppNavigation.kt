@@ -30,7 +30,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.checkgo.core.ui.components.AppBottomBar
+import com.example.checkgo.feature_admin.presentation.screens.ArrivalLocationScreen
 import com.example.checkgo.feature_admin.presentation.screens.EditUserScreen
+import com.example.checkgo.feature_admin.presentation.screens.RecordsScreen
 import com.example.checkgo.feature_admin.presentation.screens.registerLocationScreen.registerLocationGraph
 import com.example.checkgo.feature_admin.presentation.screens.UsersScreen
 import com.example.checkgo.feature_user.presentation.screens.ReportsUserScreen
@@ -117,8 +119,11 @@ fun AppNavigation(
 
                 // --- Pantallas SUPER ADMIN ---
                 composable("homeAdmin"){ HomeAdminScreen(navController=navController) }
+                composable("records"){ RecordsScreen() }
+                composable("arrivalLocation"){ ArrivalLocationScreen() }
+                composable("users"){ UsersScreen(navController=navController) }
+                composable("settingsAdmin"){ SettingsUserScreen() }
                 composable("registerUser"){ RegisterUserScreen() }
-                composable("listUsers"){ UsersScreen(navController=navController) }
                 composable("editUser/{userId}",
                     arguments = listOf(navArgument("userId") { type = NavType.StringType })
                     ){ EditUserScreen() }
