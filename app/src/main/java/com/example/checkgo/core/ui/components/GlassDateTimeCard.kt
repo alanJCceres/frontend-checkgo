@@ -38,9 +38,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.checkgo.core.ui.theme.StyleTextBody
 import com.example.checkgo.core.ui.theme.StyleTextBodySmall
 import com.example.checkgo.core.ui.theme.StyleTextTituloBody
 import kotlinx.coroutines.delay
@@ -50,7 +52,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun GlassDateTimeCard(
     dateTime: Instant,
@@ -113,13 +114,13 @@ fun GlassDateTimeCard(
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     text = dateText,
-                    style = StyleTextTituloBody,
+                    style = StyleTextBody,
                     fontWeight = FontWeight.SemiBold,
                     color = contentColor
                 )
                 Text(
                     text = timeText,
-                    style = StyleTextTituloBody.copy(
+                    style = StyleTextBody.copy(
                         fontFeatureSettings = "tnum"
                     ),
                     fontWeight = FontWeight.Medium,
@@ -146,6 +147,7 @@ fun GlassDateTimeCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "${locale.toLanguageTag()} · ${zone.id}",
+                    style= StyleTextBody,
                     color = contentColor.copy(alpha = 0.7f)
                 )
             }
@@ -154,7 +156,6 @@ fun GlassDateTimeCard(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 private fun rememberTickingInstant(reference: Instant): State<Instant> {
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -170,6 +171,5 @@ private fun rememberTickingInstant(reference: Instant): State<Instant> {
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 fun String.toInstantOrNull(): Instant? =
     runCatching { OffsetDateTime.parse(this).toInstant() }.getOrNull()

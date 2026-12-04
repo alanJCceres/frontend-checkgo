@@ -30,7 +30,7 @@ val adminNavItems = listOf(
         route = "records"
     ),
     NavItems(
-        title = "Ubicaciones",
+        title = "Sucursales",
         icon = Icons.Default.Map,
         route = "arrivalLocation"
     ),

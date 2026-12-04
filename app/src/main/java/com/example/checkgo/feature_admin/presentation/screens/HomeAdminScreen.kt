@@ -23,12 +23,12 @@ import androidx.navigation.NavController
 import com.example.checkgo.core.ui.components.CustomButton
 import com.example.checkgo.core.ui.components.GlassDateTimeCard
 import com.example.checkgo.core.ui.components.HeaderGradientBackground
+import com.example.checkgo.core.ui.theme.StyleTextBody
 import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
 import com.example.checkgo.feature_admin.presentation.screens.registerLocationScreen.RegisterLocationGraph
 import com.example.checkgo.feature_admin.presentation.viewmodel.HomeAdminViewModel
 import java.time.Instant
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeAdminScreen(
 navController: NavController,
@@ -71,10 +71,12 @@ viewModel: HomeAdminViewModel = hiltViewModel()
                     Column() {
                         Text(
                             color = Color(0xFFbfdbfe),
+                            style = StyleTextBody,
                             text = "Hoy")
                         Text(
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
+                            style = StyleTextBody,
                             text = "0 registros")
                     }
                 }
