@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,6 +27,11 @@ import androidx.navigation.NavController
 import com.example.checkgo.core.ui.components.CustomButton
 import com.example.checkgo.core.ui.components.GlassDateTimeCard
 import com.example.checkgo.core.ui.components.HeaderGradientBackground
+import com.example.checkgo.core.ui.components.QuickAccessButton
+import com.example.checkgo.core.ui.theme.LightColorPrimary
+import com.example.checkgo.core.ui.theme.LightColorSecondary
+import com.example.checkgo.core.ui.theme.LightColorTertiary
+import com.example.checkgo.core.ui.theme.LightTextColorSecundario
 import com.example.checkgo.core.ui.theme.StyleTextBody
 import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
 import com.example.checkgo.feature_admin.presentation.screens.registerLocationScreen.RegisterLocationGraph
@@ -44,59 +53,82 @@ viewModel: HomeAdminViewModel = hiltViewModel()
             Column(
                 modifier = Modifier
                     .fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(26.dp)
             ) {
+                //CABECERA
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column() {
+                            Text(
+                                fontWeight = FontWeight.SemiBold,
+                                color = LightColorTertiary,
+                                text = "Buenas noches",
+
+                                )
+                            Text(
+                                style = StyleTextTituloHeader,
+                                color = Color.White,
+                                fontSize = 36.sp,
+                                text = "Hola, Alan")
+                        }
+                        Column() {
+                            Text(
+                                color = LightColorTertiary,
+                                style = StyleTextBody,
+                                text = "Hoy")
+                            Text(
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                style = StyleTextBody,
+                                text = "0 registros")
+                        }
+                    }
+                    GlassDateTimeCard(
+                        dateTime = Instant.parse("2026-12-02T15:30:00Z"),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                //BOTONES DE ACCESO RAPIDO
                 Row(
                     modifier = Modifier
                         .fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Column(
-
-                    ) {
-                        Text(
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFFbfdbfe),
-                            text = "Buenas noches",
-
-                        )
-                        Text(
-                            style = StyleTextTituloHeader,
-                            color = Color.White,
-                            fontSize = 36.sp,
-                            text = "Hola, Alan")
-                    }
-                    Column() {
-                        Text(
-                            color = Color(0xFFbfdbfe),
-                            style = StyleTextBody,
-                            text = "Hoy")
-                        Text(
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                            style = StyleTextBody,
-                            text = "0 registros")
-                    }
+                    QuickAccessButton(
+                        icon = Icons.Default.Person,
+                        iconColor = LightColorPrimary,
+                        titleColor = LightColorSecondary,
+                        descriptionColor = LightTextColorSecundario,
+                        title = "Crear usuario",
+                        description = "Agrega personal y asigna control",
+                        color = Color.White,
+                        onClick = {navController.navigate("registerUser")},
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickAccessButton(
+                        icon = Icons.Default.MyLocation,
+                        iconColor = Color.White,
+                        titleColor = Color.White,
+                        descriptionColor = LightColorTertiary,
+                        title = "Crear punto",
+                        description = "Nuevo punto de llegada",
+                        color = LightColorSecondary,
+                        onClick = {navController.navigate(RegisterLocationGraph)},
+                        modifier = Modifier.weight(1f)
+                    )
                 }
-                GlassDateTimeCard(
-                    dateTime = Instant.parse("2026-12-02T15:30:00Z"),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                                CustomButton(
-                    text="cerrar sesion",
-                    onClick = {
-                        viewModel.logout {
-                            navController.navigate("login") {
-                                popUpTo(navController.graph.id) {
-                                    inclusive = true
-                                }
-                            }
-                        }
-                    }
-                )
             }
+
+
 //            Column(
 //                modifier = Modifier
 //                    .fillMaxSize(),
