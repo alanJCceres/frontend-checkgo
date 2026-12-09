@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.example.checkgo.core.ui.components.CardUser
+import com.example.checkgo.feature_admin.presentation.components.CardUser
 import com.example.checkgo.core.ui.components.CustomButton
 import com.example.checkgo.core.ui.theme.DarkTextColorSecundario
 import com.example.checkgo.core.ui.theme.LightTextColorSecundario
@@ -42,7 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.checkgo.core.ui.components.CustomTopToast
 import com.example.checkgo.core.ui.components.EmptyStateView
-import com.example.checkgo.core.ui.components.InfoUserBottomSheet
+import com.example.checkgo.feature_admin.presentation.components.InfoUserBottomSheet
 
 @Composable
 fun UsersScreen(

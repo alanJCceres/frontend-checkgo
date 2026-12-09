@@ -1,4 +1,4 @@
-package com.example.checkgo.core.ui.components
+package com.example.checkgo.feature_user.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.checkgo.core.ui.components.CustomButton
 import com.example.checkgo.core.ui.theme.DarkTextColorSecundario
 import com.example.checkgo.core.ui.theme.LightTextColorSecundario
 import com.example.checkgo.core.ui.theme.StyleTextBody
@@ -138,7 +139,7 @@ fun SecurityBottomSheet(
             Spacer(modifier = Modifier.height(24.dp))
 
             CustomButton(
-                text="Entendido, gracias",
+                text = "Entendido, gracias",
                 onClick = { onDismissRequest() }
             )
             Spacer(modifier = Modifier.height(26.dp))

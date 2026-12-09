@@ -22,8 +22,10 @@ datastorePreferences = "1.1.1" #version de DataStore
 mapsCompose = "9.0.1" #para cargar el mapa de google
 playServicesLocation = "21.3.0" #ubicacion de GPS (Play Services Location)
 accompanist = "0.37.3" #permisos para compose
+desugar = "2.1.5"
 
 [libraries]
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugar" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

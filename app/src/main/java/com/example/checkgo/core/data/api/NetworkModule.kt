@@ -11,6 +11,7 @@ import dagger.multibindings.IntoSet
 import io.ktor.client.*
 import io.ktor.client.call.body
 import io.ktor.client.engine.android.*
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.*
 import io.ktor.client.plugins.contentnegotiation.*
@@ -32,8 +33,15 @@ object NetworkModule {
         return HttpClient(Android) {
             expectSuccess = false
 
+            //Tiempos de espera del servidor, si no responde en este tiempo muestra automaticamente error de red
+            install(HttpTimeout) {
+                connectTimeoutMillis = 10_000
+                requestTimeoutMillis = 15_000
+                socketTimeoutMillis = 15_000
+            }
+
             defaultRequest {
-                url("http://192.168.0.5:8080/")
+                url("http://192.168.0.12:8080/")
                 contentType(ContentType.Application.Json)
             }
 

@@ -1,4 +1,4 @@
-package com.example.checkgo.core.ui.components
+package com.example.checkgo.feature_admin.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +34,16 @@ import com.example.checkgo.core.ui.theme.DarkTextColorSecundario
 import com.example.checkgo.core.ui.theme.LightTextColorSecundario
 import com.example.checkgo.core.ui.theme.StyleTextTituloBody
 import androidx.compose.runtime.rememberCoroutineScope
+import com.example.checkgo.core.ui.components.BadgeDefaults
+import com.example.checkgo.core.ui.components.CustomBadge
+import com.example.checkgo.core.ui.components.CustomButton
+import com.example.checkgo.core.ui.theme.DarkTextColorPrincipal
+import com.example.checkgo.core.ui.theme.LightColorPrimary
+import com.example.checkgo.core.ui.theme.LightColorSecondary
+import com.example.checkgo.core.ui.theme.LightTextColorPrincipal
+import com.example.checkgo.core.ui.theme.StyleTextBody
+import com.example.checkgo.core.ui.theme.StyleTextLabelInput
+import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,7 +67,7 @@ fun InfoUserBottomSheet(
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
         // color fondo semitransparente
         scrimColor = Color.Black.copy(alpha = 0.5f),
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = Color.White,
     ) {
         Column(
             modifier = Modifier
@@ -65,40 +76,45 @@ fun InfoUserBottomSheet(
                 .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Icono de usuario
-            Box(
+            Row(
                 modifier = Modifier
-                    .size(90.dp)
-                    .clip(CircleShape)
-                    .background(circleBackground),
-                contentAlignment = Alignment.Center
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.Start,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    fontSize = 25.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    text = user.initials)
+                // Icono de usuario
+                Box(
+                    modifier = Modifier
+                        .size(90.dp)
+                        .clip(CircleShape)
+                        .background(circleBackground),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        text = user.initials
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    //NOMBRE DE USUARIO
+                    Text(
+                        text = user.fullname,
+                        style = StyleTextTituloHeader,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                    //BADGE
+                    CustomBadge(
+                        text = badgeText,
+                        colors = badgeColors
+                    )
+                }
             }
-
-            Spacer(modifier = Modifier.height(26.dp))
-
-            //BADGE
-            CustomBadge(
-                text = badgeText,
-                colors = badgeColors
-            )
-
-            Spacer(modifier = Modifier.height(26.dp))
-
-            //NOMBRE DE USUARIO
-            Text(
-                text = user.fullname,
-                style = StyleTextTituloBody,
-                color = MaterialTheme.colorScheme.secondary,
-                textAlign= TextAlign.Center,
-            )
-
-            Spacer(modifier = Modifier.height(26.dp))
 
             //DATOS DEL USUARIO
             Row(
@@ -108,53 +124,60 @@ fun InfoUserBottomSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = "Usuario: ")
-                Text(
-                    text = user.userName,
-                    fontWeight = FontWeight.Medium,
-                    color = if(modoOscuro) LightTextColorSecundario else DarkTextColorSecundario,
-                )
+                Column() {
+                    Text(text = "Usuario: ",
+                       style= StyleTextLabelInput,
+                        color = if(modoOscuro) DarkTextColorSecundario  else LightTextColorSecundario,
+                    )
+                    Text(
+                        text = user.userName,
+                        fontWeight = FontWeight.Medium,
+                        color = if(modoOscuro) DarkTextColorPrincipal  else LightColorSecondary,
+                    )
+                }
+                Column() {
+                    Text(text = "Rol: ",
+                        style= StyleTextLabelInput,
+                        color = if(modoOscuro) DarkTextColorSecundario  else LightTextColorSecundario,
+                        )
+                    Text(
+                        text = user.rol,
+                        fontWeight = FontWeight.Medium,
+                        color = if(modoOscuro) DarkTextColorPrincipal  else LightColorSecondary,
+                    )
+                }
+
             }
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(text = "Email: ")
+                Text(text = "Email: ",
+                    style= StyleTextLabelInput,
+                    color = if(modoOscuro) DarkTextColorSecundario  else LightTextColorSecundario,
+                    )
                 Text(
                     text = user.email?: "N/A",
                     fontWeight = FontWeight.Medium,
-                    color = if(modoOscuro) LightTextColorSecundario else DarkTextColorSecundario,
+                    color = if(modoOscuro) DarkTextColorPrincipal  else LightColorSecondary,
                 )
             }
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(text = "Rol: ")
-                Text(
-                    text = user.rol,
-                    fontWeight = FontWeight.Medium,
-                    color = if(modoOscuro) LightTextColorSecundario else DarkTextColorSecundario,
-                )
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(text = "Id instalación: ")
+                Text(text = "Id instalación: ",
+                    style= StyleTextLabelInput,
+                    color = if(modoOscuro) DarkTextColorSecundario  else LightTextColorSecundario,
+                    )
                 Text(
                     text = user.androidId?:"N/A",
                     fontWeight = FontWeight.Medium,
-                    color = if(modoOscuro) LightTextColorSecundario else DarkTextColorSecundario,
+                    color = if(modoOscuro) DarkTextColorPrincipal  else LightColorSecondary,
                 )
             }
 
@@ -162,13 +185,13 @@ fun InfoUserBottomSheet(
 
             //BOTON PARA EDITAR
             CustomButton(
-                text="Editar información",
+                text = "Editar información",
                 onClick = {
                     scope.launch { sheetState.hide() }
                         .invokeOnCompletion {
                             // se ejecuta cuando la animación de cierre terminó
                             onDismissRequest()   // limpia el estado en el ViewModel
-                            onEditClick()        // navega
+                            onEditClick()
                         }
                 }
             )

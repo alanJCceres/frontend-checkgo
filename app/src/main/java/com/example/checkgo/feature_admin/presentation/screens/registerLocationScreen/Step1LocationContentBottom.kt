@@ -1,4 +1,4 @@
-package com.example.checkgo.core.ui.components
+package com.example.checkgo.feature_admin.presentation.screens.registerLocationScreen
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.checkgo.core.ui.components.CustomButton
+import com.example.checkgo.core.ui.components.CustomTextField
 import com.example.checkgo.core.ui.theme.DarkTextColorSecundario
 import com.example.checkgo.core.ui.theme.LightTextColorSecundario
 import com.example.checkgo.core.ui.theme.StyleTextBody
@@ -51,8 +53,8 @@ fun Step1LocationContentBottom(
                 color = MaterialTheme.colorScheme.secondary,
             )
             CustomTextField(
-                value=nameLocation,
-                onValueChange = {onNameLocationChange(it)},
+                value = nameLocation,
+                onValueChange = { onNameLocationChange(it) },
                 onBlur = {},
                 label = "Nombre de la ubicación",
                 placeholder = "Sucursal 1",
@@ -92,7 +94,7 @@ fun Step1LocationContentBottom(
             }
 
             CustomButton(
-                text="Siguiente",
+                text = "Siguiente",
                 enabled = buttonEnabled,
                 onClick = onNextClick
             )

@@ -1,4 +1,4 @@
-package com.example.checkgo.core.ui.components
+package com.example.checkgo.feature_admin.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +23,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.checkgo.core.data.dto.UserResponseDto
+import com.example.checkgo.core.ui.components.BadgeDefaults
+import com.example.checkgo.core.ui.components.CustomBadge
 
 @Composable
 fun CardUser(
@@ -35,11 +35,6 @@ fun CardUser(
     val badgeText = if (user.active) "Activo" else "Inactivo"
     Row(
         modifier = Modifier
-            .border(
-                width = 1.dp,
-                color = Color(0xFFD5D5D5),
-                shape = RoundedCornerShape(20.dp)
-            )
             .background(color = Color.White, shape = RoundedCornerShape(12.dp))
             .padding(15.dp)
             .clickable { onOpenInfo() }
@@ -68,14 +63,13 @@ fun CardUser(
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.secondary,
                 text = user.fullname)
-            Spacer(modifier = Modifier.height(5.dp))
             Text(
-                fontSize = 14.sp,
+                fontSize = 13.sp,
                 text = "@"+user.userName)
 
             if(user.email!=null){
                 Text(
-                    fontSize = 14.sp,
+                    fontSize = 13.sp,
                     color= Color.Gray,
                     text = user.email)
             }
