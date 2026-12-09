@@ -35,11 +35,6 @@ fun CardUser(
     val badgeText = if (user.active) "Activo" else "Inactivo"
     Row(
         modifier = Modifier
-            .border(
-                width = 1.dp,
-                color = Color(0xFFD5D5D5),
-                shape = RoundedCornerShape(20.dp)
-            )
             .background(color = Color.White, shape = RoundedCornerShape(12.dp))
             .padding(15.dp)
             .clickable { onOpenInfo() }
@@ -68,14 +63,13 @@ fun CardUser(
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.secondary,
                 text = user.fullname)
-            Spacer(modifier = Modifier.height(5.dp))
             Text(
-                fontSize = 14.sp,
+                fontSize = 13.sp,
                 text = "@"+user.userName)
 
             if(user.email!=null){
                 Text(
-                    fontSize = 14.sp,
+                    fontSize = 13.sp,
                     color= Color.Gray,
                     text = user.email)
             }

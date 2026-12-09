@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HeaderGradientBackground(
     modifier: Modifier = Modifier,
-    headerHeightFraction: Float = 2f / 4f,
+    headerHeightFraction: Float = 2f / 5f,
     cornerRadius: Dp = 32.dp,
     gradientColors: List<Color> = listOf(
         MaterialTheme .colorScheme.secondary,
