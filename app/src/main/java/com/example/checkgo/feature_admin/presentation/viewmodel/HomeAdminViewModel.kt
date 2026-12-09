@@ -11,12 +11,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeAdminViewModel @Inject constructor(
-    private val sessionManager: SessionManager
+
 ) : ViewModel(){
-    fun logout(onLogoutComplete: () -> Unit) {
-        viewModelScope.launch {
-            sessionManager.clearSession()
-            onLogoutComplete()
-        }
-    }
 }

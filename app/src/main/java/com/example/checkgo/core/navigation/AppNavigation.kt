@@ -40,6 +40,7 @@ import com.example.checkgo.core.ui.components.AppBottomBar
 import com.example.checkgo.feature_admin.presentation.screens.ArrivalLocationScreen
 import com.example.checkgo.feature_admin.presentation.screens.EditUserScreen
 import com.example.checkgo.feature_admin.presentation.screens.RecordsScreen
+import com.example.checkgo.feature_admin.presentation.screens.SettingsAdminScreen
 import com.example.checkgo.feature_admin.presentation.screens.registerLocationScreen.registerLocationGraph
 import com.example.checkgo.feature_admin.presentation.screens.UsersScreen
 import com.example.checkgo.feature_user.presentation.screens.ReportsUserScreen
@@ -142,7 +143,7 @@ fun AppNavigation(
                     composable("records"){ RecordsScreen() }
                     composable("arrivalLocation"){ ArrivalLocationScreen() }
                     composable("users"){ UsersScreen(navController=navController) }
-                    composable("settingsAdmin"){ SettingsUserScreen() }
+                    composable("settingsAdmin"){ SettingsAdminScreen(navController=navController) }
                     composable("registerUser"){ RegisterUserScreen() }
                     composable("editUser/{userId}",
                         arguments = listOf(navArgument("userId") { type = NavType.StringType })
