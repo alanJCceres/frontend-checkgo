@@ -53,7 +53,7 @@ fun CustomBadge(
     text: String,
     modifier: Modifier = Modifier,
     colors: BadgeColors = BadgeDefaults.Gray,
-    cornerRadius: Dp = 16.dp,
+    cornerRadius: Dp = 10.dp,
     fontSize: Int = 12,
     fontWeight: FontWeight = FontWeight.Medium
 ) {
@@ -65,7 +65,7 @@ fun CustomBadge(
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 0.dp),
             fontSize = fontSize.sp,
             fontWeight = fontWeight
         )

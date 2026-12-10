@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.checkgo.core.common.LocalBottomBarPadding
+import com.example.checkgo.core.ui.components.CardArrivalLocation
 import com.example.checkgo.core.ui.components.CustomTopToast
 import com.example.checkgo.core.ui.components.GlassDateTimeCard
 import com.example.checkgo.core.ui.components.HeaderGradientBackground
@@ -147,7 +148,7 @@ fun HomeUserScreen(
                         )
                     }
                     repeat(3) {
-                        CardRecordUser(onOpenInfo = {},isEntrada = false, otherDevice = false)
+                        CardArrivalLocation{}
                     }
                 }
             }
