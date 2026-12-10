@@ -5,11 +5,17 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -17,13 +23,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.example.checkgo.core.ui.components.CustomButton
 import com.example.checkgo.feature_user.presentation.viewmodel.HomeUserViewModel
 import androidx.compose.runtime.*
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.example.checkgo.core.common.LocalBottomBarPadding
 import com.example.checkgo.core.ui.components.CustomTopToast
+import com.example.checkgo.core.ui.components.GlassDateTimeCard
+import com.example.checkgo.core.ui.components.HeaderGradientBackground
+import com.example.checkgo.core.ui.theme.LightColorSecondary
+import com.example.checkgo.core.ui.theme.LightColorTertiary
+import com.example.checkgo.core.ui.theme.LightTextColorSecundario
+import com.example.checkgo.core.ui.theme.StyleTextSubHeader
+import com.example.checkgo.core.ui.theme.StyleTextTituloBody
+import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
+import com.example.checkgo.core.ui.components.CardRecordUser
 import com.example.checkgo.feature_user.presentation.components.SecurityBottomSheet
 import com.example.checkgo.feature_user.presentation.viewmodel.HomeUiEvent
 import kotlinx.coroutines.delay
+import java.time.Instant
 
 @Composable
 fun HomeUserScreen(
@@ -50,49 +70,118 @@ fun HomeUserScreen(
             }
         }
     }
-    Box(
-        modifier = Modifier
-            .systemBarsPadding()
-            .fillMaxSize()
-    ) {
-        Column(
+    HeaderGradientBackground(){
+        Box(
             modifier = Modifier
-                .padding(20.dp, 50.dp)
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .systemBarsPadding()
+                .padding(20.dp,40.dp,20.dp,0.dp)
+                .fillMaxSize()
         ) {
-            Text(text = "HOLA MUNDO DESDE HOME USER")
-        }
-        CustomButton(
-            text="cerrar sesion",
-            onClick = {
-                viewModel.logout {
-                    navController.navigate("login") {
-                        popUpTo(navController.graph.id) {
-                            inclusive = true
-                        }
+            Column(
+                modifier = Modifier
+                    .fillMaxSize(),
+                horizontalAlignment = Alignment.Start,
+                verticalArrangement = Arrangement.spacedBy(26.dp)
+            ) {
+                //CABECERA
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Column(horizontalAlignment = Alignment.Start,) {
+                        Text(
+                            fontWeight = FontWeight.SemiBold,
+                            color = LightColorTertiary,
+                            text = "Buenas noches",
+
+                            )
+                        Text(
+                            style = StyleTextTituloHeader,
+                            color = Color.White,
+                            fontSize = 36.sp,
+                            text = "Hola, Fers")
+                    }
+                    GlassDateTimeCard(
+                        dateTime = Instant.parse("2026-12-02T15:30:00Z"),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                Column(
+                    modifier = Modifier
+                        .shadow(
+                            elevation = 8.dp,
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .background(
+                            color = Color.White,
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .padding(15.dp),
+
+                ){
+                    Text(text = "Último registro", style=StyleTextTituloBody, color = Color.Gray)
+                    CardRecordUser(onOpenInfo = {},isEntrada = false, otherDevice = true,isForUser = true)
+                }
+                //ULTIMOS REGISTROS
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(bottom = LocalBottomBarPadding.current + 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        horizontalAlignment = Alignment.Start,
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Text(text = "Mis ubicaciones",
+                            style= StyleTextTituloBody,
+                            color = LightColorSecondary
+                        )
+                        Text(text = "Selecciona una ubicación para registrar tu asistencia",
+                            style= StyleTextSubHeader,
+                            color = LightTextColorSecundario
+                        )
+                    }
+                    repeat(3) {
+                        CardRecordUser(onOpenInfo = {},isEntrada = false, otherDevice = false)
                     }
                 }
             }
-        )
+//            CustomButton(
+//                text="cerrar sesion",
+//                onClick = {
+//                    viewModel.logout {
+//                        navController.navigate("login") {
+//                            popUpTo(navController.graph.id) {
+//                                inclusive = true
+//                            }
+//                        }
+//                    }
+//                }
+//            )
 
-        AnimatedVisibility(
-            visible = toastMessage != null,
-            enter = slideInVertically(initialOffsetY = { -it }) + fadeIn(),
-            exit = slideOutVertically(targetOffsetY = { -it }) + fadeOut(),
-            modifier = Modifier.align(Alignment.TopCenter)
-        ) {
-            toastMessage?.let { message ->
-                CustomTopToast(message = message, isError = isErrorToast)
+            AnimatedVisibility(
+                visible = toastMessage != null,
+                enter = slideInVertically(initialOffsetY = { -it }) + fadeIn(),
+                exit = slideOutVertically(targetOffsetY = { -it }) + fadeOut(),
+                modifier = Modifier.align(Alignment.TopCenter)
+            ) {
+                toastMessage?.let { message ->
+                    CustomTopToast(message = message, isError = isErrorToast)
+                }
             }
         }
-    }
 
-    if (showSecuritySheet) {
-        SecurityBottomSheet(
-            onDismissRequest = {
-                viewModel.dismissSecuritySheet()
-            }
-        )
+        if (showSecuritySheet) {
+            SecurityBottomSheet(
+                onDismissRequest = {
+                    viewModel.dismissSecuritySheet()
+                }
+            )
+        }
     }
 }
