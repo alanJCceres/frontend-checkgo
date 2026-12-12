@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,6 +31,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.checkgo.core.common.LocalBottomBarPadding
 import com.example.checkgo.core.ui.components.CardArrivalLocation
 import com.example.checkgo.core.ui.components.CustomTopToast
@@ -41,8 +46,10 @@ import com.example.checkgo.core.ui.theme.StyleTextSubHeader
 import com.example.checkgo.core.ui.theme.StyleTextTituloBody
 import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
 import com.example.checkgo.core.ui.components.CardRecordUser
+import com.example.checkgo.core.ui.components.EmptyStateView
 import com.example.checkgo.feature_user.presentation.components.SecurityBottomSheet
 import com.example.checkgo.feature_user.presentation.viewmodel.HomeUiEvent
+import com.example.checkgo.feature_user.presentation.viewmodel.SectionState
 import kotlinx.coroutines.delay
 import java.time.Instant
 
@@ -51,9 +58,16 @@ fun HomeUserScreen(
     navController: NavController,
     viewModel: HomeUserViewModel = hiltViewModel()
 ) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
     val showSecuritySheet by viewModel.showSecuritySheet.collectAsState()
     var toastMessage by remember { mutableStateOf<String?>(null) }
     var isErrorToast by remember {mutableStateOf(true)}
+
+    //PROBAR CASOS DE SUCCESS, ERROR, EMPTY, MEJORAR LOADING HORARIO Y RETRY EN HOME USER Y USERSSCREEN ADMIN
+
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        viewModel.getMainData()
+    }
 
     LaunchedEffect(toastMessage) {
         if (toastMessage!=null){
@@ -93,19 +107,24 @@ fun HomeUserScreen(
                         Text(
                             fontWeight = FontWeight.SemiBold,
                             color = LightColorTertiary,
-                            text = "Buenas noches",
+                            text = state.greeting,
 
                             )
                         Text(
                             style = StyleTextTituloHeader,
                             color = Color.White,
                             fontSize = 36.sp,
-                            text = "Hola, Fers")
+                            text = "Hola, ...")
                     }
-                    GlassDateTimeCard(
-                        dateTime = Instant.parse("2026-12-02T15:30:00Z"),
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    when(state.serverTime){
+                        is SectionState.Loading -> CircularProgressIndicator()
+                        is SectionState.Success ->
+                            GlassDateTimeCard(
+                                dateTime = Instant.parse((state.serverTime as SectionState.Success).data.timeUtc),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        is SectionState.Error -> Text(text = (state.serverTime as SectionState.Error).message)
+                    }
                 }
                 Column(
                     modifier = Modifier
@@ -147,23 +166,46 @@ fun HomeUserScreen(
                             color = LightTextColorSecundario
                         )
                     }
-                    repeat(3) {
-                        CardArrivalLocation{}
+                    when (state.arrivalLocations) {
+                        is SectionState.Loading -> {
+                            CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                        }
+
+                        is SectionState.Error -> {
+                            Column(
+                                modifier = Modifier.align(Alignment.CenterHorizontally),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text((state.arrivalLocations as SectionState.Error).message, color = Color.Red)
+                                OutlinedButton(onClick = {}) { Text("Reintentar") }
+                            }
+                        }
+
+                        is SectionState.Success -> {
+                            if ((state.arrivalLocations as SectionState.Success).data.isEmpty()) {
+                                EmptyStateView(
+                                    title = "Sin ubicaciones",
+                                    description = "Actualmente no tiene ubicaciones asignadas."
+                                )
+                            } else {
+                                (state.arrivalLocations as SectionState.Success).data.forEach { location ->
+                                    key(location.publicId) {
+                                        CardArrivalLocation(
+                                            locationName = location.locationName,
+                                            locationAddress = location.address,
+                                            arrivalOnly = location.arrivalOnly,
+                                            exitOnly = location.exitOnly,
+                                            arrivalAndDeparture = location.arrivalAndDeparture,
+                                            onOpenInfo = {}
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
-//            CustomButton(
-//                text="cerrar sesion",
-//                onClick = {
-//                    viewModel.logout {
-//                        navController.navigate("login") {
-//                            popUpTo(navController.graph.id) {
-//                                inclusive = true
-//                            }
-//                        }
-//                    }
-//                }
-//            )
 
             AnimatedVisibility(
                 visible = toastMessage != null,

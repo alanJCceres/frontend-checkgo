@@ -55,9 +55,9 @@ class UsersRepository @Inject constructor(
         } catch (e: Exception) {
             emptyList()
         }
-        cached.firstOrNull { it.publicId == userPublicId }?.let { return it } //si existe el objeto devuelve aqui
+        cached.firstOrNull { it.publicId == userPublicId }?.let { return it }
 
-        //si falla lo primero intenta obtenerlo de la red
+        //si falla lo primero intenta obtenerlo de la red (endpoint aun no implementado)
         return try {
             val response = client.get("$endpointBase/user/$userPublicId")
             if (response.status.value == 200) {

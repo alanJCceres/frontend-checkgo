@@ -71,7 +71,8 @@ fun Step4RegLocationScreen(
             when (usersState) {
                 Step4UsersUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
 
-                is Step4UsersUiState.Error -> Column(
+                is Step4UsersUiState.Error ->
+                    Column(
                     modifier = Modifier.align(Alignment.Center),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)

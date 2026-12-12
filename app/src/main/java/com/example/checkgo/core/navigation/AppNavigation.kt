@@ -153,7 +153,7 @@ fun AppNavigation(
                     // --- Pantallas USER ---
                     composable("homeUser"){ HomeUserScreen(navController=navController) }
                     composable("reportsUser"){ ReportsUserScreen() }
-                    composable("settingsUser"){ SettingsUserScreen() }
+                    composable("settingsUser"){ SettingsUserScreen(navController=navController) }
 
                 }
             }

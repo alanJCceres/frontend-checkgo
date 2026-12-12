@@ -29,7 +29,20 @@ import com.example.checkgo.core.ui.theme.StyleTextBody
 import com.example.checkgo.core.ui.theme.StyleTextBodySmall
 
 @Composable
-fun CardArrivalLocation(onOpenInfo: () -> Unit,) {
+fun CardArrivalLocation(
+    locationName: String = "Desconocido",
+    locationAddress: String = "Desconocido",
+    arrivalOnly: Boolean = false,
+    exitOnly: Boolean = false,
+    arrivalAndDeparture: Boolean = false,
+    onOpenInfo: () -> Unit,) {
+
+    val textMode = when {
+        arrivalOnly -> "Solo entrada"
+        exitOnly -> "Solo salida"
+        arrivalAndDeparture -> "Entrada y salida"
+        else -> "Desconocido"
+    }
 
     Column(
         modifier = Modifier
@@ -64,9 +77,9 @@ fun CardArrivalLocation(onOpenInfo: () -> Unit,) {
                     fontWeight = FontWeight.Bold,
                     style = StyleTextBody,
                     color = MaterialTheme.colorScheme.secondary,
-                    text = "Oficina Central Cbba")
+                    text = locationName)
                 CustomBadge(
-                    text = "Entrada y Salida",
+                    text = textMode,
                     colors = BadgeDefaults.Blue
                 )
             }
@@ -86,7 +99,7 @@ fun CardArrivalLocation(onOpenInfo: () -> Unit,) {
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+                text = locationAddress,
                 style = StyleTextBodySmall,
                 color = Color.Gray
             )

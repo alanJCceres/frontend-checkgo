@@ -38,7 +38,9 @@ import com.example.checkgo.feature_admin.presentation.viewmodel.UsersViewModel
 import androidx.compose.runtime.getValue
 import com.example.checkgo.feature_admin.presentation.viewmodel.UserUiState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.checkgo.core.ui.components.CustomTopToast
 import com.example.checkgo.core.ui.components.EmptyStateView
@@ -111,11 +113,14 @@ fun UsersScreen(
                         )
                     }
                     is UserUiState.ErrorScreen -> {
-
-                        EmptyStateView(
-                            title = "Error inesperado",
-                            description = "Ocurrio un error inesperado al cargar los usuarios, posible causa: ${currentState.message}."
-                        )
+                        Column(
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(currentState.message, color = Color.Red)
+                            OutlinedButton(onClick = {}) { Text("Reintentar") }
+                        }
                     }
                     is UserUiState.Success -> {
                         LazyColumn(
