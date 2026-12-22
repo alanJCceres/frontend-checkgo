@@ -10,10 +10,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.navigation.NavController
+import com.example.checkgo.core.ui.components.CustomButton
+import com.example.checkgo.feature_user.presentation.viewmodel.HomeUserViewModel
+import com.example.checkgo.feature_user.presentation.viewmodel.SettingsUserViewModel
 
 @Composable
 fun SettingsUserScreen(
-
+    navController: NavController,
+    viewModel: SettingsUserViewModel = hiltViewModel()
 ) {
     Box(
         modifier = Modifier
@@ -26,7 +32,18 @@ fun SettingsUserScreen(
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = "SETTINGS DE USUARIO")
+            CustomButton(
+                text="cerrar sesion",
+                onClick = {
+                    viewModel.logout {
+                        navController.navigate("login") {
+                            popUpTo(navController.graph.id) {
+                                inclusive = true
+                            }
+                        }
+                    }
+                }
+            )
         }
     }
 }

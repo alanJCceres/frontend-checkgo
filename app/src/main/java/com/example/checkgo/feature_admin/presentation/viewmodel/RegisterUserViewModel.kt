@@ -6,9 +6,9 @@ import com.example.checkgo.core.bus.UserEventBus
 import com.example.checkgo.core.data.enum.UserRole
 import com.example.checkgo.feature_auth.data.dto.RegisterUserRequestDto
 import com.example.checkgo.feature_auth.domain.usecase.RegisterUserUseCase
-import com.example.checkgo.core.common.FullNameValidator
-import com.example.checkgo.core.common.PasswordValidator
-import com.example.checkgo.core.common.UserNameValidator
+import com.example.checkgo.core.domain.validators.FullNameValidator
+import com.example.checkgo.core.domain.validators.PasswordValidator
+import com.example.checkgo.core.domain.validators.UserNameValidator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

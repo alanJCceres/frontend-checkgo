@@ -36,7 +36,7 @@ import com.example.checkgo.core.ui.theme.StyleTextBody
 import com.example.checkgo.core.ui.theme.StyleTextSubHeader
 import com.example.checkgo.core.ui.theme.StyleTextTituloBody
 import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
-import com.example.checkgo.feature_admin.presentation.components.CardRecordUser
+import com.example.checkgo.core.ui.components.CardRecordUser
 import com.example.checkgo.feature_admin.presentation.screens.registerLocationScreen.RegisterLocationGraph
 import com.example.checkgo.feature_admin.presentation.viewmodel.HomeAdminViewModel
 import java.time.Instant
@@ -151,7 +151,7 @@ viewModel: HomeAdminViewModel = hiltViewModel()
                         )
                     }
                     repeat(3) {
-                        CardRecordUser {}
+                        CardRecordUser(onOpenInfo = {},isEntrada = true, otherDevice = true,isForUser = false)
                     }
                 }
             }

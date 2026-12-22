@@ -1,4 +1,4 @@
-package com.example.checkgo.core.common
+package com.example.checkgo.core.domain.validators
 
 object FullNameValidator {
     fun validate(name: String): String? {

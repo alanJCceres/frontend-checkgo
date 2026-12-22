@@ -55,7 +55,7 @@ val StyleTextTituloBody = TextStyle( //estilo para titulo del body
 )
 val StyleTextBody = TextStyle( //estilo para text normal
     fontSize = 15.sp,
-    lineHeight = 23.sp
+    lineHeight = 22.sp
 )
 val StyleTextBodySmall = TextStyle(
     fontWeight = FontWeight.Normal,
