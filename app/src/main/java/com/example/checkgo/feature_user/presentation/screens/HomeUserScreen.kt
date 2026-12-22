@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -63,7 +64,6 @@ fun HomeUserScreen(
     var toastMessage by remember { mutableStateOf<String?>(null) }
     var isErrorToast by remember {mutableStateOf(true)}
 
-    //PROBAR CASOS DE SUCCESS, ERROR, EMPTY, MEJORAR LOADING HORARIO Y RETRY EN HOME USER Y USERSSCREEN ADMIN
 
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         viewModel.getMainData()
@@ -117,13 +117,21 @@ fun HomeUserScreen(
                             text = "Hola, ...")
                     }
                     when(state.serverTime){
-                        is SectionState.Loading -> CircularProgressIndicator()
+                        is SectionState.Loading -> CircularProgressIndicator(  modifier = Modifier.size(16.dp))
                         is SectionState.Success ->
                             GlassDateTimeCard(
                                 dateTime = Instant.parse((state.serverTime as SectionState.Success).data.timeUtc),
                                 modifier = Modifier.fillMaxWidth()
                             )
-                        is SectionState.Error -> Text(text = (state.serverTime as SectionState.Error).message)
+                        is SectionState.Error ->
+                            Column(
+                                modifier = Modifier.align(Alignment.CenterHorizontally),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(text = (state.serverTime as SectionState.Error).message, color = Color.White)
+                            }
+
                     }
                 }
                 Column(
@@ -177,8 +185,8 @@ fun HomeUserScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text((state.arrivalLocations as SectionState.Error).message, color = Color.Red)
-                                OutlinedButton(onClick = {}) { Text("Reintentar") }
+                                Text((state.arrivalLocations as SectionState.Error).message, color = Color(0xFFE65100))
+                                OutlinedButton(onClick = {viewModel.loadArrivalLocations(true)}) { Text("Reintentar") }
                             }
                         }
 

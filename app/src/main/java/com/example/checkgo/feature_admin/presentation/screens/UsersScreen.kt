@@ -119,7 +119,7 @@ fun UsersScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(currentState.message, color = Color.Red)
-                            OutlinedButton(onClick = {}) { Text("Reintentar") }
+                            OutlinedButton(onClick = {viewModel.cargarUsuarios(true)}) { Text("Reintentar") }
                         }
                     }
                     is UserUiState.Success -> {

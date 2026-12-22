@@ -122,9 +122,9 @@ class HomeUserViewModel @Inject constructor(
     )
 
     private fun Throwable.toUserMessage(): String = when (this) {
-        is java.net.UnknownHostException -> "Sin conexión a internet"
-        is java.net.SocketTimeoutException -> "El servidor tardó demasiado en responder"
-        else -> "Ocurrió un error inesperado"
+        is java.net.UnknownHostException -> "Sin conexión a internet."
+        is java.net.SocketTimeoutException -> "El servidor tardó demasiado en responder."
+        else -> "Ocurrió un error inesperado, salga de la app y vuelva a ingresar."
     }
 
     private fun <T> StoreReadResponse<List<T>>.toListSection(
