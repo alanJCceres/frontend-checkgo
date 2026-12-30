@@ -49,6 +49,7 @@ import com.example.checkgo.core.ui.theme.StyleTextTituloHeader
 import com.example.checkgo.core.ui.components.CardRecordUser
 import com.example.checkgo.core.ui.components.EmptyStateView
 import com.example.checkgo.feature_user.presentation.components.SecurityBottomSheet
+import com.example.checkgo.feature_user.presentation.screens.attendance.AttendanceGraph
 import com.example.checkgo.feature_user.presentation.viewmodel.HomeUiEvent
 import com.example.checkgo.feature_user.presentation.viewmodel.SectionState
 import kotlinx.coroutines.delay
@@ -205,7 +206,7 @@ fun HomeUserScreen(
                                             arrivalOnly = location.arrivalOnly,
                                             exitOnly = location.exitOnly,
                                             arrivalAndDeparture = location.arrivalAndDeparture,
-                                            onOpenInfo = {}
+                                            onOpenInfo = {navController.navigate(AttendanceGraph(location.publicId))}
                                         )
                                     }
                                 }

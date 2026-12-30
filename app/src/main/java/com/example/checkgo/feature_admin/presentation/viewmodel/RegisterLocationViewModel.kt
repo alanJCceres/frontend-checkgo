@@ -84,7 +84,6 @@ sealed interface RegisterLocationUiEvent {
 
 @HiltViewModel
 class RegisterLocationViewModel @Inject constructor(
-    //private val savedStateHandle: SavedStateHandle,
     private val geocoderRepository: GeocoderRepository,
     private val usersUseCase: UsersUseCase,
     private val eventBus: UserEventBus,

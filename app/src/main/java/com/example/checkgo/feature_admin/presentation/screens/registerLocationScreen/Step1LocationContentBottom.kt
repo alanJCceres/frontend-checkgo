@@ -39,64 +39,64 @@ fun Step1LocationContentBottom(
 ) {
     val modoOscuro = isSystemInDarkTheme()
 
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(
+            text = "Escoge tu punto de llegada",
+            style = StyleTextTituloBody,
+            color = MaterialTheme.colorScheme.secondary,
+        )
+        CustomTextField(
+            value = nameLocation,
+            onValueChange = { onNameLocationChange(it) },
+            onBlur = {},
+            label = "Nombre de la ubicación",
+            placeholder = "Sucursal 1",
+            isError = isErrorNameLocation,
+            errorMessage = errorMessageNameLocation,
+            leadingIcon = Icons.Default.Map
+        )
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+
         ) {
             Text(
-                text = "Escoge tu punto de llegada",
-                style = StyleTextTituloBody,
+                text = "Ubicación seleccionada",
+                style = StyleTextBody,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.secondary,
             )
-            CustomTextField(
-                value = nameLocation,
-                onValueChange = { onNameLocationChange(it) },
-                onBlur = {},
-                label = "Nombre de la ubicación",
-                placeholder = "Sucursal 1",
-                isError = isErrorNameLocation,
-                errorMessage = errorMessageNameLocation,
-                leadingIcon = Icons.Default.Map
-            )
-            Column(
-                modifier = Modifier
-
+            Row(modifier = Modifier
+                .padding(top = 10.dp)
+                .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = "Ubicación seleccionada",
-                    style = StyleTextBody,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.secondary,
+                Icon(
+                    imageVector = Icons.Default.LocationOn,
+                    contentDescription = "Punto seleccionado",
+                    modifier = Modifier.padding(end = 8.dp),
+                    tint = Color.Gray
                 )
-                Row(modifier = Modifier
-                    .padding(top = 10.dp)
-                    .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.LocationOn,
-                        contentDescription = "Punto seleccionado",
-                        modifier = Modifier.padding(end = 8.dp),
-                        tint = Color.Gray
-                    )
-                    Text(
-                        text = address,
-                        style = StyleTextBody,
-                        color = if(modoOscuro) LightTextColorSecundario else DarkTextColorSecundario,
-                    )
-                }
-
+                Text(
+                    text = address,
+                    style = StyleTextBody,
+                    color = if(modoOscuro) LightTextColorSecundario else DarkTextColorSecundario,
+                )
             }
 
-            CustomButton(
-                text = "Siguiente",
-                enabled = buttonEnabled,
-                onClick = onNextClick
-            )
         }
+
+        CustomButton(
+            text = "Siguiente",
+            enabled = buttonEnabled,
+            onClick = onNextClick
+        )
+    }
 }

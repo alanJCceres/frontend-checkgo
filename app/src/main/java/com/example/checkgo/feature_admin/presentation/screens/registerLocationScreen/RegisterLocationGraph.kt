@@ -169,8 +169,6 @@ fun NavGraphBuilder.registerLocationGraph(navController: NavHostController)
                      }
                  }
              }
-
-
          }
 
          composable<RegisterLocationSuccessRoute> {

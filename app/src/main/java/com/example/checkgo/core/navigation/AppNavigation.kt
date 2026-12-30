@@ -45,6 +45,7 @@ import com.example.checkgo.feature_admin.presentation.screens.registerLocationSc
 import com.example.checkgo.feature_admin.presentation.screens.UsersScreen
 import com.example.checkgo.feature_user.presentation.screens.ReportsUserScreen
 import com.example.checkgo.feature_user.presentation.screens.SettingsUserScreen
+import com.example.checkgo.feature_user.presentation.screens.attendance.attendanceGraph
 
 @Composable
 fun AppNavigation(
@@ -154,6 +155,7 @@ fun AppNavigation(
                     composable("homeUser"){ HomeUserScreen(navController=navController) }
                     composable("reportsUser"){ ReportsUserScreen() }
                     composable("settingsUser"){ SettingsUserScreen(navController=navController) }
+                    attendanceGraph(navController)
 
                 }
             }
